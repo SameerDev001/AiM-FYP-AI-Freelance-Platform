@@ -1,0 +1,59 @@
+import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import helmet from 'helmet';
+import { AppModule } from './app.module.js';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  const configService = app.get(ConfigService);
+
+  const apiPrefix: string = configService.get<string>('apiPrefix') ?? 'api';
+  const frontendUrl: string = configService.get<string>('frontendUrl') ?? 'http://localhost:5173';
+  const port: number = configService.get<number>('port') ?? 3000;
+
+  // Security middleware
+  app.use(helmet());
+
+  // CORS – allow frontend origin
+  app.enableCors({
+    origin: frontendUrl,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  });
+
+  // Global API prefix: /api
+  app.setGlobalPrefix(apiPrefix);
+
+  // Global validation pipe
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  );
+
+  // Swagger documentation at /api/docs
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('AiM API')
+    .setDescription(
+      'AiM – AI Orchestrated Freelance Platform. Backend API documentation.',
+    )
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
+
+  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup(`${apiPrefix}/docs`, app, document);
+
+  await app.listen(port);
+
+  console.log(`\n🚀 AiM Backend is running on: http://localhost:${port}/${apiPrefix}`);
+  console.log(`📄 Swagger docs:              http://localhost:${port}/${apiPrefix}/docs`);
+  console.log(`🌐 CORS origin allowed:        ${frontendUrl}\n`);
+}
+
+await bootstrap();
