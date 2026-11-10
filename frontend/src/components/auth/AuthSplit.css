@@ -1,0 +1,423 @@
+/* Split sign-in layout (Material 3 surfaces). Prefix: ax- */
+
+.ax {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: var(--aim-navy);
+}
+
+/* ---------- brand side ---------- */
+.ax-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 7vw, 7rem);
+  background: var(--m3-surface-container-low);
+}
+
+.ax-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(2.5rem, 7vh, 4.5rem);
+  color: var(--aim-text);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.ax-logo img {
+  width: 48px;
+  height: 48px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--aim-border);
+  object-fit: contain;
+}
+
+.ax-headline {
+  max-width: 560px;
+  font-size: clamp(2rem, 3.4vw, 2.75rem) !important;
+  line-height: 1.15;
+  color: var(--aim-text);
+}
+
+.ax-lead {
+  max-width: 540px;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--aim-text-2);
+}
+
+.ax-points {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.75rem;
+}
+
+.ax-points li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.98rem;
+  color: var(--aim-text);
+}
+
+.ax-points svg {
+  flex: none;
+  color: var(--aim-blue);
+}
+
+/* ---------- form side ---------- */
+.ax-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.ax-form__inner {
+  width: 100%;
+  max-width: 440px;
+}
+
+
+
+.ax-title {
+  font-size: 2rem !important;
+  line-height: 2.5rem;
+  color: var(--aim-text);
+}
+
+.ax-sub {
+  margin: 0.5rem 0 2rem;
+  font-size: 1rem;
+  color: var(--aim-text-2);
+}
+
+.ax-switch {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--aim-text-2);
+}
+
+.ax-switch a {
+  color: var(--aim-blue);
+  font-weight: 500;
+}
+
+.ax-note {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--aim-text-2);
+}
+
+.ax-steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--aim-border);
+  font-size: 0.9rem;
+  color: var(--aim-text-2);
+}
+
+.ax-steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ax-steps li::before {
+  content: counter(step);
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--m3-secondary-container);
+  color: var(--m3-on-secondary-container);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .ax {
+    grid-template-columns: 1fr;
+  }
+
+  .ax-brand {
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  .ax-logo {
+    margin-bottom: 1.5rem;
+  }
+
+  .ax-lead,
+  .ax-points {
+    display: none;
+  }
+
+  .ax-headline {
+    font-size: 1.5rem !important;
+  }
+}
+
+/* Role cards stack in the narrow form column */
+.ax-roles .au-roles {
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+/* Two fields side by side (password + confirm) */
+.ax-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .ax-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ax-top {
+  margin: -1rem 0 0.75rem;
+}
+
+/* Brand panel: a flat navy panel, solid colours only. */
+.ax-brand {
+  margin: 16px 0 16px 16px;
+  border-radius: 12px;
+  background: #131A2B;
+  color: #FFFFFF;
+}
+
+.ax-brand .ax-logo {
+  color: #FFFFFF;
+}
+
+.ax-brand .ax-logo img {
+  border-color: transparent;
+}
+
+.ax-headline {
+  color: #FFFFFF !important;
+}
+
+.ax-brand .ax-lead {
+  color: #D5DBEE;
+}
+
+.ax-brand .ax-points li {
+  color: #E8E2D5;
+}
+
+.ax-brand .ax-points svg {
+  color: #A9BCE6;
+}
+
+.ax-brand a:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .ax-brand {
+    margin: 12px 12px 0;
+    border-radius: 12px;
+  }
+}
+
+/* Keep the brand panel in view while a long form scrolls. */
+@media (min-width: 901px) {
+  .ax-brand {
+    position: sticky;
+    top: 16px;
+    height: calc(100vh - 32px);
+  }
+}
+
+/* ================= REDESIGN ================= */
+
+/* Form side: a white card on the paper background. */
+.ax-form {
+  background: #FAF7F1;
+}
+
+.ax-form__inner {
+  max-width: 480px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--aim-border);
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(19, 26, 43, 0.05);
+}
+
+.ax-title {
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.125rem) !important;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.ax-sub {
+  margin: 0.5rem 0 1.75rem;
+  line-height: 1.5;
+}
+
+/* Step indicator: three flat bars with labels, current step in navy. */
+.ax-stepper {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 1.75rem;
+}
+
+.ax-stepper__bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--aim-border);
+  transition: background-color 250ms ease;
+}
+
+.ax-stepper__label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--aim-text-2);
+}
+
+.ax-stepper .is-done .ax-stepper__bar { background: var(--aim-blue); opacity: 0.45; }
+.ax-stepper .is-current .ax-stepper__bar { background: var(--aim-blue); }
+.ax-stepper .is-current .ax-stepper__label { color: var(--aim-text); font-weight: 600; }
+
+/* Brand panel: the freelancing objects sit in the lower corner and drift. */
+.ax-brand { position: relative; overflow: hidden; }
+
+.ax-objects {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 190px;
+  pointer-events: none;
+}
+
+.ax-obj {
+  position: absolute;
+  display: block;
+  animation: ax-bob 7s ease-in-out infinite;
+}
+
+.ax-obj svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
+}
+
+.ax-obj--a { right: 36%; bottom: 36px; width: 112px; --r: -6deg; animation-delay: 0s; }
+.ax-obj--b { right: 20%; bottom: 60px; width: 76px; --r: 6deg; animation-delay: -2s; }
+.ax-obj--c { right: 5%; bottom: 28px; width: 96px; --r: -4deg; animation-delay: -4s; }
+.ax-obj--d { right: 52%; bottom: 20px; width: 56px; --r: 8deg; animation-delay: -1s; }
+
+@keyframes ax-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+}
+
+@media (max-width: 1100px), (max-height: 760px) {
+  .ax-objects { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-obj { animation: none; transform: rotate(var(--r, 0deg)); }
+}
+
+@media (max-width: 900px) {
+  .ax-form { padding-top: 1.25rem; }
+  .ax-form__inner { padding: 1.25rem; }
+}
+
+/* Role cards: selectable rows with a radio ring, stacked in the form column. */
+.ax-roles .au-roles { gap: 12px; margin-bottom: 0; }
+
+.ax-roles .au-role-card {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ax-roles .au-role {
+  display: block;
+  padding: 18px 18px 18px 72px;
+  border: 1.5px solid var(--aim-border);
+  border-radius: 12px;
+  background: #FFFFFF;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-out);
+}
+
+.ax-roles .au-role:active { transform: scale(0.99); }
+
+.ax-roles .au-role[aria-pressed='true'] {
+  border-color: var(--aim-blue);
+  background: #E6EBF5;
+  box-shadow: 0 0 0 1px var(--aim-blue);
+}
+
+.ax-roles .au-role__icon {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  margin: 0;
+  width: 40px;
+  height: 40px;
+  background: #E6EBF5;
+  border: 0;
+  color: var(--aim-blue);
+}
+
+.ax-roles .au-role[aria-pressed='true'] .au-role__icon {
+  background: var(--aim-blue);
+  color: #FFFFFF;
+}
+
+.ax-roles .au-role h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.ax-roles .au-role__check { top: 18px; right: 18px; color: var(--aim-blue); }
+.ax-roles .au-role ul { margin-top: 10px; }
+.ax-roles .au-role li::before { background: var(--aim-blue); }
+
+/* Logo sits directly on the brand panel: no tile, border or shadow. The navy
+   panel would swallow the navy mark, so there it is shown in solid white. */
+.ax-logo img,
+.ax-brand .ax-logo img {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.ax-brand .ax-logo img {
+  filter: brightness(0) invert(1);
+}
