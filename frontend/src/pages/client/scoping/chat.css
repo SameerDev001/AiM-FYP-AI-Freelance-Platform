@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Scoping chat. Loaded after scoping.css; rules are scoped to .sc-workspace
+   so they replace the older layers. Solid colours, 8-12px corners, no
+   gradients, no cursor or typing animation.
+   ========================================================================== */
+
+.sc-workspace .sc-chat {
+  --ch-ink: #131A2B;
+  --ch-ink-2: #4F586B;
+  --ch-line: #E2DCCD;
+  --ch-blue: #17356B;
+  --ch-tint: #E6EBF5;
+  --ch-page: #FAF7F1;
+}
+
+/* ---------- header ---------- */
+.sc-workspace .sc-chat__head {
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ch-line);
+  background: #FFFFFF;
+}
+
+.sc-workspace .sc-chat__head strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.sc-workspace .sc-chat__avatar {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ch-line);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.sc-workspace .sc-chat__avatar img,
+.sc-workspace .sc-msg__avatar img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+/* ---------- conversation ---------- */
+.sc-workspace .sc-chat__log {
+  gap: 16px;
+  padding: 20px;
+  background: var(--ch-page);
+}
+
+.sc-workspace .sc-msg {
+  gap: 10px;
+  max-width: 88%;
+}
+
+.sc-workspace .sc-msg__avatar {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--ch-line);
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.sc-workspace .sc-msg__body {
+  padding: 12px 14px;
+  border: 1px solid var(--ch-line);
+  border-radius: 4px 12px 12px 12px;
+  background: #FFFFFF;
+  box-shadow: none;
+  color: var(--ch-ink);
+}
+
+.sc-workspace .sc-msg--user .sc-msg__body {
+  border: 0;
+  border-radius: 12px 4px 12px 12px;
+  background: var(--ch-blue);
+  color: #FFFFFF;
+}
+
+.sc-workspace .sc-msg__body p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.sc-workspace .sc-msg__body p + p,
+.sc-workspace .sc-msg__body p + .sc-msg__list,
+.sc-workspace .sc-msg__body .sc-msg__list + p {
+  margin-top: 8px;
+}
+
+.sc-workspace .sc-msg__body strong {
+  font-weight: 600;
+}
+
+.sc-workspace .sc-msg__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-workspace .sc-msg__list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.sc-workspace .sc-msg__list li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ch-blue);
+}
+
+.sc-workspace .sc-ai-label {
+  margin-bottom: 4px;
+  color: var(--ch-ink-2);
+  font-size: 0.75rem;
+}
+
+/* small "brief updated" note on older answers */
+.sc-workspace .sc-note {
+  align-self: flex-start;
+  margin-left: 40px;
+  padding: 3px 10px;
+  border: 1px solid var(--ch-line);
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: var(--ch-ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---------- live brief card ---------- */
+.sc-snap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-left: 40px;
+  padding: 16px 18px;
+  border: 1px solid var(--ch-line);
+  border-top: 3px solid var(--ch-blue);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--ch-ink);
+}
+
+.sc-snap__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sc-snap__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sc-snap__label svg {
+  color: var(--ch-blue);
+}
+
+.sc-snap__score {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sc-snap__score em {
+  color: #166534;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.sc-snap__meter {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: #E8E2D5;
+}
+
+.sc-snap__meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ch-blue);
+}
+
+/* marker at the score needed to lock */
+.sc-snap__meter > i {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--ch-ink);
+}
+
+.sc-snap__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sc-snap__desc {
+  color: var(--ch-ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.sc-snap__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.sc-snap__facts div {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ch-page);
+}
+
+.sc-snap__facts dt,
+.sc-snap__sub {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ch-ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sc-snap__facts dd {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.sc-snap__block {
+  display: grid;
+  gap: 6px;
+}
+
+.sc-snap__list,
+.sc-snap__gaps {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-snap__list li,
+.sc-snap__gaps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.sc-snap__list svg,
+.sc-snap__gaps svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.sc-snap__list svg {
+  color: #15803D;
+}
+
+.sc-snap__gaps svg {
+  color: #B45309;
+}
+
+.sc-snap__more {
+  color: var(--ch-ink-2);
+  font-size: 0.8125rem;
+}
+
+.sc-snap__ready {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #F0FAF3;
+  color: #166534;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ---------- waiting + starters ---------- */
+.sc-workspace .sc-typing {
+  padding-left: 40px;
+  color: var(--ch-ink-2);
+}
+
+.sc-workspace .sc-typing span {
+  width: 6px;
+  height: 6px;
+  background: #9AA3BD;
+}
+
+.sc-workspace .sc-starter-chip.MuiChip-root {
+  height: auto;
+  padding: 6px 2px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  white-space: normal;
+}
+
+.sc-workspace .sc-starter-chip .MuiChip-label {
+  white-space: normal;
+}
+
+/* ---------- composer ---------- */
+.sc-workspace .sc-composer {
+  border-top: 1px solid var(--ch-line);
+  background: #FFFFFF;
+}
+
+.sc-workspace .sc-send.MuiIconButton-root {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--ch-blue);
+  color: #FFFFFF;
+}
+
+.sc-workspace .sc-send.MuiIconButton-root:hover:not(:disabled) {
+  background: #0F2650;
+}
+
+.sc-workspace .sc-send.MuiIconButton-root.Mui-disabled {
+  background: #E8E2D5;
+  color: #8A93AB;
+}
+
+@media (max-width: 640px) {
+  .sc-snap,
+  .sc-workspace .sc-note {
+    margin-left: 0;
+  }
+
+  .sc-workspace .sc-typing {
+    padding-left: 0;
+  }
+
+  .sc-workspace .sc-msg {
+    max-width: 100%;
+  }
+}
+
+/* Composer text: no indent left over from the old ">" prompt, normal font for the hint. */
+.sc-workspace .sc-composer__input.MuiInputBase-root {
+  padding: 14px 16px 4px;
+  font-size: 0.9375rem;
+}
+
+.sc-workspace .sc-composer textarea {
+  padding: 0;
+}
+
+.sc-workspace .sc-composer .sc-hint {
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  color: var(--ch-ink-2);
+}
+
+/* ==========================================================================
+   Example openings (new conversation) and the one-line "brief updated" note
+   ========================================================================== */
+.sc-starters {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sc-starters__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--aim-text-2);
+}
+
+.sc-starters__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.sc-starters .sc-starter {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--aim-border);
+  border-radius: 12px;
+  background: #FFFFFF;
+  font: inherit;
+  text-align: left;
+  color: var(--aim-text);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.sc-starters .sc-starter strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.sc-starters .sc-starter > span:last-child {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--aim-text-2);
+}
+
+.sc-starter__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #E6EBF5;
+  color: var(--aim-blue);
+}
+
+.sc-starters .sc-starter:active { transform: scale(0.98); }
+
+.sc-starters .sc-starter:focus-visible {
+  outline: 3px solid var(--aim-blue);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sc-starters .sc-starter:hover { border-color: var(--aim-blue); }
+}
+
+.sc-update {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  align-self: flex-end;
+  max-width: min(100%, 460px);
+  margin: -2px 0 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #EEF1F7;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--aim-text-2);
+  animation: sc-update-in 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.sc-update.is-ready { background: #E3F3E8; }
+
+.sc-update__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 1px;
+  color: var(--aim-blue);
+}
+
+.sc-update.is-ready .sc-update__icon { color: #15803D; }
+
+.sc-update strong {
+  display: block;
+  font-weight: 600;
+  color: var(--aim-text);
+}
+
+.sc-update em {
+  font-style: normal;
+  color: #15803D;
+}
+
+.sc-update__parts { display: block; }
+
+@keyframes sc-update-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-update { animation: none; }
+  .sc-starters .sc-starter:active { transform: none; }
+}
+
+/* The starters sit under the assistant's first message, aligned with it. */
+.sc-starters { padding-left: 2.3rem; align-items: stretch; }
+@media (max-width: 600px) { .sc-starters { padding-left: 0; } }
