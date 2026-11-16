@@ -1,0 +1,37 @@
+category,scope,price_min_pkr,price_max_pkr,basis,derived,note
+website,basic,20000,70000,O01;O02;O05,0,Static or brochure site
+website,standard,35000,80000,O03,0,CMS / WordPress business site
+website,advanced,80000,150000,O04,0,Dynamic site; top extended 25% for custom features
+ecommerce,basic,40000,75000,O06,0,Starter store
+ecommerce,standard,60000,160000,O07,0,Store with local payment gateway
+ecommerce,advanced,250000,600000,O08;O09,0,Open-ended listings capped at about 1.6x the floor
+booking,basic,40000,90000,O14,1,Below the published booking website band
+booking,standard,60000,160000,O14,0,Booking / appointment website
+booking,advanced,150000,450000,O13,0,Custom booking platform
+custom_app,basic,70000,170000,O10;O12,0,Small portal or tool
+custom_app,standard,120000,450000,O11;O12,0,Custom web app or portal
+custom_app,advanced,250000,700000,O13;O32,0,Complex multi-role system
+pos_inventory,basic,35000,80000,O15,0,One-time POS package
+pos_inventory,standard,80000,200000,O16;O17,0,Single-location POS with inventory
+pos_inventory,advanced,220000,420000,O18,0,Multi-branch custom POS
+school,basic,120000,250000,O19;O12,0,Basic school system; floor from small custom software
+school,standard,150000,400000,O20,0,Attendance / fees / roles / dashboards
+school,advanced,400000,750000,O21,0,Full school ERP; top extended for multi-campus
+hotel,basic,80000,200000,O23;O16;O19,1,No published one-time PK list price; bids (O23) plus POS/school analogues
+hotel,standard,180000,400000,O20;O11,1,Analogue of school standard and custom web app bands
+hotel,advanced,400000,900000,O21;O31,1,Multi-property / channel manager; analogue of school ERP and CRM
+clinic,basic,90000,200000,O19;O16,1,No published one-time PK list price; analogue of school/POS basic
+clinic,standard,180000,450000,O20;O11,1,Analogue of school standard and custom web app bands
+clinic,advanced,500000,1200000,O31;O33,1,Hospital system; analogue of CRM / ERP bands
+lms,basic,90000,220000,O19;O12,1,Analogue of school basic
+lms,standard,180000,450000,O20;O11,1,Analogue of school standard
+lms,advanced,450000,1000000,O21;O31,1,Analogue of school ERP / CRM
+crm,basic,150000,350000,O12;O31,1,Between small custom software and mid CRM
+crm,standard,350000,800000,O31,0,Mid-complexity CRM
+crm,advanced,800000,1500000,O32,0,Software-house CRM band
+erp,basic,400000,800000,O34,0,Scoped business system
+erp,standard,800000,1800000,O33,0,Lower half of the modular ERP band
+erp,advanced,1500000,3200000,O33;O35;O36,0,Full ERP
+marketplace,basic,150000,300000,O07;O11,1,Multi-vendor or delivery MVP; above single store
+marketplace,standard,300000,700000,O08;O26,1,Analogue of advanced e-commerce and business app bands
+marketplace,advanced,700000,1500000,O26;O29,1,Analogue of business / e-commerce mobile app bands

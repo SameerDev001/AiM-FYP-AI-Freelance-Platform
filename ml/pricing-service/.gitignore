@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+dataset.csv
+# model.joblib and metrics.json are committed so the service runs without retraining.

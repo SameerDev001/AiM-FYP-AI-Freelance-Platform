@@ -1,0 +1,10 @@
+id,provider,level,rate_min_pkr,rate_max_pkr,source_name,source_url,note
+R01,freelancer,any,500,1500,1920 Agency guide,https://1920agency.com/blog/website-development-cost-pakistan/,Local freelancers per hour
+R02,small_agency,any,1500,3500,1920 Agency guide,https://1920agency.com/blog/website-development-cost-pakistan/,Small agencies per hour
+R03,software_house,any,3000,8000,1920 Agency guide,https://1920agency.com/blog/website-development-cost-pakistan/,Established software houses per hour
+R04,web_developer,junior,1000,2500,IDT Pakistan freelance rates,https://www.idtpakistan.pk/blog/freelancers-web-development-rates-pakistan,0 to 2 years experience
+R05,web_developer,mid,2500,5000,IDT Pakistan freelance rates,https://www.idtpakistan.pk/blog/freelancers-web-development-rates-pakistan,2 to 4 years experience
+R06,web_developer,senior,5000,10000,IDT Pakistan freelance rates,https://www.idtpakistan.pk/blog/freelancers-web-development-rates-pakistan,4+ years experience
+R07,employee_equivalent,junior,574,574,P@SHA salary survey (second-hand),https://www.careers.codes/guides/pakistani-tech-hiring-benchmarks-salaries-remote-usd,PKR 101000 a month / 176 hours (full-stack 1 to 3 years)
+R08,employee_equivalent,mid,909,909,P@SHA salary survey (second-hand),https://www.careers.codes/guides/pakistani-tech-hiring-benchmarks-salaries-remote-usd,PKR 160000 a month / 176 hours (full-stack 3 to 6 years)
+R09,employee_equivalent,senior,1327,1327,P@SHA salary survey (second-hand),https://www.careers.codes/guides/pakistani-tech-hiring-benchmarks-salaries-remote-usd,PKR 233500 a month / 176 hours (senior full-stack)

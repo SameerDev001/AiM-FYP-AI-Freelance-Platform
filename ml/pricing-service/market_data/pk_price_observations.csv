@@ -1,0 +1,37 @@
+id,category,scope,platform,price_min_pkr,price_max_pkr,open_ended,provider,confidence,source_name,source_url,what_was_priced
+O01,website,basic,web,15000,40000,0,mixed,medium,FDigiMedia 2025 guide,https://fdigimedia.com/website-development-price-in-pakistan/,Simple static site of a few pages
+O02,website,basic,web,49000,69000,0,agency,medium,FMEOS packages,https://www.fmeos.pk/web-designing/pakistan-packages-price/,Starter company profile website
+O03,website,standard,web,30000,75000,0,agency,medium,WebsitePakistan pricing,https://websitepakistan.com/pricing/web-development-pakistan/,WordPress / CMS business website
+O04,website,advanced,web,80000,120000,0,agency,medium,FMEOS packages,https://www.fmeos.pk/web-designing/pakistan-packages-price/,Advanced dynamic website with SEO
+O05,website,basic,web,65000,65000,0,small_agency,medium,CodeForge PK (Quetta),https://codeforge.pk/school-website-quetta,School website
+O06,ecommerce,basic,web,45000,45000,0,agency,medium,1920 Agency guide,https://1920agency.com/blog/website-development-cost-pakistan/,Starter online store with about 50 products
+O07,ecommerce,standard,web,55000,150000,0,agency,medium,WebsitePakistan pricing,https://websitepakistan.com/pricing/web-development-pakistan/,Online store with local payment gateways
+O08,ecommerce,advanced,web,250000,,1,agency,medium,FMEOS packages,https://www.fmeos.pk/web-designing/pakistan-packages-price/,Large-catalogue e-commerce (listed as 250k+)
+O09,ecommerce,advanced,web,500000,,1,mixed,low,FDigiMedia 2025 guide,https://fdigimedia.com/website-development-price-in-pakistan/,Fully customised e-commerce platform (listed as 500k+)
+O10,custom_app,basic,web,100000,,1,mixed,medium,FDigiMedia 2025 guide,https://fdigimedia.com/website-development-price-in-pakistan/,Web project with APIs / dashboards / user portal (starts around 100k)
+O11,custom_app,standard,web,120000,500000,0,agency,medium,WebsitePakistan pricing,https://websitepakistan.com/pricing/web-development-pakistan/,Custom web app: portal / booking system / SaaS
+O12,custom_app,standard,web,80000,600000,0,small_agency,medium,Softvirtue custom software,https://softvirtue.com/software-development,Custom software for small teams (whole range)
+O13,custom_app,advanced,web,150000,500000,0,agency,low,AR Siddiqui price breakdown (LinkedIn),https://pk.linkedin.com/in/ar-siddiqui,Custom / complex system (listed as 150k to 500k+)
+O14,booking,standard,web,60000,150000,0,agency,low,AR Siddiqui price breakdown (LinkedIn),https://pk.linkedin.com/in/ar-siddiqui,Booking / appointment website
+O15,pos_inventory,basic,web,35000,,1,small_agency,medium,Ezitech Software House,https://www.g2.com/sellers/ezitech-software-house,One-time POS software package (from 35k)
+O16,pos_inventory,standard,web,80000,200000,0,small_agency,medium,Softvirtue POS guide,https://softvirtue.com/blog/pos-system-retail-stores-pakistan,Custom Pakistan-built POS (one-time)
+O17,pos_inventory,standard,web,100000,180000,0,small_agency,medium,Softvirtue POS guide,https://softvirtue.com/blog/pos-system-retail-stores-pakistan,Single-location retail POS with inventory
+O18,pos_inventory,advanced,web,250000,,1,small_agency,medium,Softvirtue POS guide,https://softvirtue.com/blog/4,Custom-built POS (listed as 250k+)
+O19,school,basic,web,220000,220000,0,small_agency,medium,CodeForge PK (Quetta),https://codeforge.pk/school-website-quetta,Basic school management system
+O20,school,standard,web,150000,400000,0,freelancer,medium,Zameer Ahmed developer guide,https://zameerahmed.vercel.app/school-management-system-in-pakistan,Custom school system: admin dashboard / attendance / fees / roles
+O21,school,advanced,web,500000,500000,0,small_agency,medium,CodeForge PK (Quetta),https://codeforge.pk/school-website-quetta,Full school ERP
+O22,school,standard,mobile,280000,280000,0,small_agency,medium,CodeForge PK (Quetta),https://codeforge.pk/school-website-quetta,School mobile app
+O23,hotel,basic,web,78750,110250,0,freelancer,low,Freelancer.com hotel software bids,https://www.freelancer.com/projects/php/Hospitality-Management-Software-39466606.html,Hospitality management software bids (INR 25k to 35k converted at 3.15 PKR/INR)
+O24,custom_app,basic,mobile,150000,400000,0,agency,medium,Mobile app cost guides 2026,https://qllmsoft.com/blog/mobile-app-development-cost-in-pakistan,Simple mobile app
+O25,custom_app,basic,mobile,250000,600000,0,agency,medium,Mobile app cost guides 2026,https://pixelpk.com/mobile-app-development-cost-pakistan-2026/,Simple mobile app
+O26,custom_app,standard,mobile,600000,1500000,0,agency,medium,Mobile app cost guides 2026,https://infusiblecoder.com/blog/what-does-it-cost-to-build-a-mobile-app-in-pakistan/,Business app with logins / payments / admin panel
+O27,custom_app,standard,mobile,250000,750000,0,agency,medium,Mobile app cost guides 2026,https://ezitech.org/mobile-app-development-cost-in-pakistan/,Cross-platform Flutter / React Native app
+O28,booking,standard,mobile,500000,1200000,0,agency,medium,Mobile app cost guides 2026,https://infusiblecoder.com/blog/what-does-it-cost-to-build-a-mobile-app-in-pakistan/,Booking mobile app
+O29,ecommerce,standard,mobile,900000,2500000,0,agency,medium,Mobile app cost guides 2026,https://infusiblecoder.com/blog/what-does-it-cost-to-build-a-mobile-app-in-pakistan/,E-commerce mobile app
+O30,custom_app,advanced,mobile,2000000,10000000,0,agency,low,Mobile app cost guides 2026,https://cloudsoft.pk/blog/cost-to-build-a-mobile-app-in-2026/,Complex / enterprise mobile app
+O31,crm,standard,web,350000,800000,0,small_agency,medium,CodeForge PK (Quetta),https://codeforge.pk/custom-software-development-quetta,Mid-complexity CRM / inventory system
+O32,crm,standard,web,400000,1500000,0,software_house,medium,Clickmasters custom software guide,https://software.clickmasters.pk/blog/custom-software-development-guide,Simple internal tool such as a custom CRM (6 to 12 weeks)
+O33,erp,standard,web,800000,3500000,0,small_agency,medium,CodeForge PK (Quetta),https://codeforge.pk/custom-software-development-quetta,ERP depending on modules
+O34,erp,basic,web,400000,,1,software_house,medium,Hamrix custom software,https://hamrix.com/services/custom-software-development-pakistan,Scoped business system (from 400k)
+O35,erp,advanced,web,1200000,,1,software_house,medium,Hamrix custom software,https://hamrix.com/services/custom-software-development-pakistan,Full business automation system (from 1.2M)
+O36,erp,advanced,both,800000,3000000,0,software_house,medium,Timeline Digital guide,https://timelinedigi.com/blog/how-to-choose-software-development-company-pakistan,Full ERP or web app with a mobile app
