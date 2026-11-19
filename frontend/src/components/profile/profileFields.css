@@ -1,0 +1,68 @@
+/* Headline and skills pickers: ready-made options under the field. */
+
+.pfx-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pfx-quick__label {
+  font-size: 0.8125rem;
+  color: var(--aim-text-2);
+  margin-right: 2px;
+}
+
+.pfx-quick__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--aim-border);
+  border-radius: 8px;
+  background: var(--aim-surface);
+  color: var(--aim-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.pfx-quick__item svg {
+  color: var(--aim-blue);
+  flex: none;
+}
+
+.pfx-quick__item:active {
+  transform: scale(0.97);
+}
+
+.pfx-quick__item:focus-visible {
+  outline: 2px solid var(--aim-blue);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pfx-quick__item:hover {
+    border-color: var(--aim-border-hover);
+    background: var(--aim-surface-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pfx-quick__item {
+    transition: none;
+  }
+  .pfx-quick__item:active {
+    transform: none;
+  }
+}
+
+/* Tags inside the field use the same 8px corner as the rest of the app. */
+.pfx .MuiAutocomplete-tag.MuiChip-root {
+  border-radius: 6px;
+}
