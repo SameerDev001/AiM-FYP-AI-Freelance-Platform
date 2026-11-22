@@ -1,0 +1,145 @@
+/* UC-04 shortlist and invitations (Material 3). Prefix: mt- */
+
+.mt-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 1.75rem) clamp(1rem, 4vw, 1.5rem) 3rem;
+}
+
+.mt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.mt-card.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+}
+
+.mt-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mt-card__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.mt-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Match score ring (progress uses the brand gradient) */
+.mt-score {
+  --p: 0;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--aim-blue) calc(var(--p) * 1%), var(--aim-surface-2) 0);
+}
+
+.mt-score > span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--aim-surface);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--aim-text);
+}
+
+.mt-reasons {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mt-reasons li {
+  display: flex;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--aim-text);
+}
+
+.mt-reasons svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--aim-blue);
+}
+
+.mt-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mt-empty.MuiCard-root {
+  border-radius: 16px;
+  padding: 8px;
+}
+
+.mt-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--m3-surface-container-low);
+}
+
+.mt-facts span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--aim-text-2);
+}
+
+.mt-facts strong {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.mt-portfolio {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--aim-border);
+  border-radius: 12px;
+}
+
+.mt-portfolio a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--aim-blue);
+}
+
+@media (max-width: 520px) {
+  .mt-facts {
+    grid-template-columns: 1fr;
+  }
+}
