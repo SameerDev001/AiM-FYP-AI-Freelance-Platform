@@ -1,0 +1,231 @@
+/* Dashboard shell on MUI Drawer (Material 3 navigation drawer). Prefix: as- */
+
+.as-side {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+
+.as-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 8px 12px 20px;
+  color: var(--aim-text);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.375rem;
+}
+
+.as-brand img {
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--aim-border);
+  object-fit: contain;
+}
+
+.as-brand--bar {
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.as-role-chip {
+  margin-left: auto;
+}
+
+.as-nav {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Dashboard pages sit closer to the top inside the shell. */
+.as-main .sc-page,
+.as-main .db-page {
+  padding-top: clamp(1rem, 3vw, 1.75rem);
+}
+
+/* ---------- polish: Material 3 navigation drawer ---------- */
+.as-side {
+  padding: 16px 12px 12px;
+  background: var(--m3-surface-container-low);
+}
+
+.as-brand {
+  padding: 4px 12px 24px;
+}
+
+.as-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.as-nav {
+  padding-right: 2px;
+}
+
+/* destinations: 52px pills, M3 label-large text */
+.as-item.MuiListItemButton-root {
+  min-height: 52px;
+  padding-inline: 16px 20px;
+  transition: background-color 0.2s ease;
+}
+
+.as-item .MuiListItemIcon-root {
+  min-width: 44px;
+}
+
+.as-item.Mui-selected .MuiListItemText-primary {
+  font-weight: 600 !important;
+}
+
+/* not-yet-built destinations: quieter and smaller */
+.as-item--soon.MuiListItemButton-root {
+  min-height: 44px;
+  opacity: 1 !important;
+}
+
+.as-item--soon .MuiListItemIcon-root,
+.as-item--soon .MuiListItemText-primary {
+  color: var(--aim-text-2);
+  opacity: 0.6;
+  font-size: 0.875rem;
+}
+
+/* live count badge inline at the end of the row */
+.as-badge .MuiBadge-badge {
+  position: static;
+  transform: none;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* account card: compact, never stretches */
+/* Account card: a small navy panel, matching the dashboard welcome cards. */
+.as-account.MuiListItemButton-root {
+  flex: 0 0 auto;
+  margin-top: 12px;
+  min-height: 60px;
+  padding: 12px;
+  border: 1px solid #131A2B;
+  border-radius: 8px;
+  background: #131A2B;
+  color: #FFFFFF;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.as-account.MuiListItemButton-root:hover,
+.as-account.MuiListItemButton-root[aria-expanded='true'] {
+  border-color: #2A3866;
+  background: #18264F;
+}
+
+.as-account.MuiListItemButton-root.Mui-focusVisible {
+  outline: 3px solid #17356B;
+  outline-offset: 2px;
+  background: #18264F;
+}
+
+.as-account__avatar.MuiAvatar-root {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #2A3866;
+  background: #DCE3F2;
+  color: #0B1D40;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.as-account__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.as-account__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.as-account__verified {
+  flex: none;
+  color: #86EFAC;
+}
+
+.as-account__chev {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+  border-radius: 8px;
+  background: #18264F;
+  color: #C3CBE4;
+}
+
+.as-account.MuiListItemButton-root:hover .as-account__chev,
+.as-account.MuiListItemButton-root[aria-expanded='true'] .as-account__chev {
+  background: #2A3866;
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-account.MuiListItemButton-root {
+    transition: none;
+  }
+}
+
+/* Logo sits directly on the sidebar and top bar: no tile, border or shadow. */
+.as-brand img {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+/* Account row: sits directly on the sidebar, no dark panel behind it.
+   Only a light tint on hover or while its menu is open, so it still reads as a button. */
+.as-account.MuiListItemButton-root {
+  border: 0;
+  background: transparent;
+  color: var(--aim-text);
+}
+
+.as-account.MuiListItemButton-root:hover,
+.as-account.MuiListItemButton-root[aria-expanded='true'],
+.as-account.MuiListItemButton-root.Mui-focusVisible {
+  border: 0;
+  background: var(--aim-surface-2);
+}
+
+.as-account__avatar.MuiAvatar-root { border-color: var(--aim-border); }
+.as-account__name { color: var(--aim-text); }
+.as-account__verified { color: #15803D; }
+
+.as-account__chev {
+  background: transparent;
+  color: var(--aim-text-2);
+}
+
+.as-account.MuiListItemButton-root:hover .as-account__chev,
+.as-account.MuiListItemButton-root[aria-expanded='true'] .as-account__chev {
+  background: transparent;
+  color: var(--aim-text);
+}
