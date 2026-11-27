@@ -1,0 +1,702 @@
+/* ==========================================================================
+   Landing page. Solid colours only: navy text, one blue for actions, white
+   and light grey surfaces. 8px corners on controls, no gradients, no glows,
+   no scroll animation. The only float is the hero logo, requested by the owner.
+   ========================================================================== */
+
+.hm {
+  --hm-ink: #131A2B;
+  --hm-ink-2: #4F586B;
+  --hm-line: #E2DCCD;
+  --hm-blue: #17356B;
+  --hm-blue-tint: #E6EBF5;
+  --hm-green: #15803D;
+  --hm-amber: #9A4A06;
+
+  color: var(--hm-ink);
+}
+
+.hm-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.hm-section {
+  padding-top: 88px;
+}
+
+.hm-section--last {
+  padding-bottom: 88px;
+}
+
+.hm h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.375rem);
+  line-height: 1.15;
+}
+
+.hm h3 {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.hm p {
+  line-height: 1.6;
+}
+
+.hm a:focus-visible,
+.hm button:focus-visible {
+  outline: 3px solid var(--hm-blue);
+  outline-offset: 2px;
+}
+
+.hm-head {
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+.hm-head p {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  color: var(--hm-ink-2);
+}
+
+/* ================= HERO ================= */
+.hm-hero {
+  padding-block: 64px 72px;
+  border-bottom: 1px solid var(--hm-line);
+  background: #FFFFFF;
+}
+
+.hm-hero {
+  background: #F3EEE3;
+}
+
+.hm-hero__grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+.hm-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 820px;
+}
+
+/* Floating tiles in the free space beside the hero copy. Decorative only. */
+.hm-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hm-hero__grid { position: relative; z-index: 1; }
+
+.hm-floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hm-floater {
+  position: absolute;
+  width: var(--s, 80px);
+  animation: hm-bob 7s ease-in-out infinite;
+  animation-delay: var(--fd, 0s);
+}
+
+/* Soft contact shadow on the drawn object, not a glow. */
+.hm-floater svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 6px rgba(19, 26, 43, 0.14));
+}
+
+@keyframes hm-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+
+@media (max-width: 1360px) {
+  .hm-floaters { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-floater { animation: none; transform: rotate(var(--r, 0deg)); }
+}
+
+/* Floating logo: slow 6s bob of 12px with a flat shadow that shrinks as it rises. */
+.hm-hero__mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hm-hero__logo {
+  display: block;
+  width: 150px;
+  height: auto;
+  animation: hm-float 6s ease-in-out infinite;
+}
+
+.hm-hero__shadow {
+  width: 96px;
+  height: 12px;
+  margin-top: 14px;
+  border-radius: 50%;
+  background: rgba(19, 26, 43, 0.14);
+  animation: hm-float-shadow 6s ease-in-out infinite;
+}
+
+@keyframes hm-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes hm-float-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.75); opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero__logo,
+  .hm-hero__shadow { animation: none; }
+}
+
+.hm .hm-hero__title {
+  font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.hm-hero__lead {
+  max-width: 600px;
+  margin-top: 18px;
+  font-size: 1.1875rem;
+  color: var(--hm-ink-2);
+}
+
+.hm-finder {
+  max-width: 620px;
+  margin-top: 32px;
+  padding: 12px;
+  border: 1px solid var(--hm-line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(19, 26, 43, 0.06);
+}
+
+.hm-finder__seg {
+  margin-bottom: 10px;
+}
+
+.hm-finder__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 6px;
+}
+
+.hm-finder__icon {
+  flex: 0 0 auto;
+  color: var(--hm-ink-2);
+}
+
+.hm-finder__input.MuiInputBase-root {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  color: var(--hm-ink);
+}
+
+.hm-finder__go.MuiButton-root {
+  flex: 0 0 auto;
+  min-height: 48px;
+}
+
+.hm-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+
+/* ================= CATEGORIES ================= */
+.hm-cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.hm-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--hm-line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  transition: border-color 150ms ease;
+}
+
+.hm-cat:hover {
+  border-color: var(--hm-blue);
+}
+
+.hm-cat__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: var(--hm-blue-tint);
+  color: var(--hm-blue);
+}
+
+.hm-cat__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.hm-cat__desc {
+  color: var(--hm-ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ================= FEATURES ================= */
+.hm-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.hm-feature {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--hm-line);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.hm-feature__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--hm-blue-tint);
+  color: var(--hm-blue);
+}
+
+.hm-feature p {
+  margin-top: 6px;
+  color: var(--hm-ink-2);
+  font-size: 0.9375rem;
+}
+
+/* ================= STEPS ================= */
+.hm-steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--hm-line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  list-style: none;
+  overflow: hidden;
+}
+
+.hm-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 20px;
+  border-left: 1px solid var(--hm-line);
+}
+
+.hm-step:first-child {
+  border-left: 0;
+}
+
+.hm-step__num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--hm-blue-tint);
+  color: var(--hm-blue);
+  font-weight: 600;
+}
+
+.hm-step p {
+  flex: 1;
+  color: var(--hm-ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+
+/* ================= MARKET ================= */
+.hm-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hm-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--hm-line);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.hm-fact strong {
+  color: var(--hm-amber);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hm-fact figcaption {
+  flex: 1;
+  color: var(--hm-ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.hm-fact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--hm-blue);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ================= FAQ ================= */
+.hm-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.hm-faq__head p {
+  margin-top: 10px;
+  color: var(--hm-ink-2);
+}
+
+.hm-faq__head a {
+  color: var(--hm-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hm-faq__list .MuiAccordionSummary-root {
+  min-height: 60px;
+  padding-inline: 0;
+}
+
+.hm-faq__list .MuiAccordionDetails-root {
+  padding: 0 0 20px;
+}
+
+.hm-faq__q {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.hm-faq__a {
+  color: var(--hm-ink-2);
+}
+
+/* ================= CTA ================= */
+.hm-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid var(--hm-line);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.hm-cta p {
+  margin-top: 6px;
+  color: var(--hm-ink-2);
+}
+
+.hm-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1100px) {
+  .hm-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hm-step:nth-child(4) {
+    border-left: 0;
+  }
+
+  .hm-step:nth-child(n + 4) {
+    border-top: 1px solid var(--hm-line);
+  }
+
+  .hm-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .hm-section { padding-top: 64px; }
+  .hm-section--last { padding-bottom: 64px; }
+
+  .hm-hero__grid,
+  .hm-faq {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hm-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .hm-features { grid-template-columns: 1fr; }
+
+  .hm-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hm-wrap { padding-inline: 16px; }
+  .hm-hero { padding-block: 40px 48px; }
+  .hm-section { padding-top: 56px; }
+  .hm-section--last { padding-bottom: 56px; }
+
+  .hm-finder__row { flex-wrap: wrap; }
+  .hm-finder__input.MuiInputBase-root { flex-basis: calc(100% - 40px); }
+  .hm-finder__go.MuiButton-root { width: 100%; }
+
+  .hm-cats { gap: 12px; }
+  .hm-cat { padding: 16px; }
+  .hm-cat__desc { display: none; }
+
+  .hm-steps,
+  .hm-facts { grid-template-columns: 1fr; }
+
+  .hm-step,
+  .hm-step:nth-child(4) {
+    border-left: 0;
+    border-top: 1px solid var(--hm-line);
+  }
+
+  .hm-step:first-child { border-top: 0; }
+
+  .hm-feature,
+  .hm-cta { padding: 20px; }
+
+  .hm-hero__links .MuiButton-root,
+  .hm-cta__actions .MuiButton-root { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-cat { transition: border-color 150ms ease; }
+}
+
+/* ================= MOTION: subtle Apple-style reveal =================
+   Each marked block fades in and rises 16px once, the first time it enters
+   the viewport. Apple's easing curve; items in a group are staggered 80ms.
+   Only active while the useReveal hook runs (.has-reveal), so content is
+   always visible without JavaScript and for reduced-motion users. */
+.hm {
+  --hm-ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.hm.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms var(--hm-ease-apple),
+    transform 600ms var(--hm-ease-apple);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+
+.hm.has-reveal [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm.has-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ================= INTERACTION: press, hover, focus =================
+   Curves and timings follow Emil Kowalski's design-engineering guidance:
+   strong ease-out, only transform/opacity/colour animate, press feedback
+   under 160ms, hover effects only on devices that can hover. */
+.hm {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Every button acknowledges a press. Longhand list instead of `all`. */
+.hm .MuiButton-root,
+.hm .MuiToggleButton-root {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+.hm .MuiButton-root:active,
+.hm .MuiToggleButton-root:active {
+  transform: scale(0.97);
+}
+
+/* Search box: border colour follows focus instead of snapping. */
+.hm-finder {
+  transition: border-color 150ms ease, box-shadow 200ms var(--ease-out);
+}
+
+.hm-finder:focus-within {
+  border-color: var(--hm-blue);
+  box-shadow: 0 0 0 3px var(--hm-blue-tint);
+}
+
+/* Cards: lift 2px on hover, settle on press. */
+.hm-cat,
+.hm-feature,
+.hm-fact {
+  transition: transform 200ms var(--ease-out), border-color 150ms ease;
+}
+
+.hm-cat:active { transform: scale(0.98); }
+
+.hm-cat__icon {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hm-cat:hover,
+  .hm-feature:hover,
+  .hm-fact:hover {
+    transform: translateY(-2px);
+    border-color: var(--hm-blue);
+  }
+
+  .hm-cat:active:hover { transform: scale(0.98); }
+
+  .hm-cat:hover .hm-cat__icon {
+    background: var(--hm-blue);
+    color: #FFFFFF;
+  }
+}
+
+/* Reveal: stronger ease-out, shorter, tighter stagger. */
+.hm.has-reveal [data-reveal] {
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 60ms);
+}
+
+/* Hero floaters fade in one after another, then start to bob.
+   Opacity and transform sit in separate animations so they never fight. */
+.hm-floater {
+  animation:
+    hm-fade 600ms var(--ease-out) backwards,
+    hm-bob 7s ease-in-out infinite;
+  animation-delay: var(--ei, 0ms), var(--fd, 0s);
+}
+
+@keyframes hm-fade {
+  from { opacity: 0; }
+}
+
+/* Pointer parallax wrappers (set from Home.tsx with a smoothed rAF loop). */
+.hm-hero__tilt,
+.hm-floaters {
+  will-change: transform;
+}
+
+.hm-hero__tilt { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-floater { animation: hm-fade 200ms ease backwards; transform: rotate(var(--r, 0deg)); }
+  .hm .MuiButton-root:active,
+  .hm .MuiToggleButton-root:active,
+  .hm-cat:active { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-cat:hover,
+  .hm-feature:hover,
+  .hm-fact:hover { transform: none; }
+}
+
+/* ================= TYPE: Newsreader display over Public Sans ================= */
+.hm .hm-hero__title {
+  max-width: 760px;
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hm h2 {
+  font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.625rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.hm h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.hm-hero__lead { max-width: 520px; font-size: 1.125rem; line-height: 1.55; }
+
+/* Section rhythm: more air between sections, a rule under each heading block. */
+.hm-section { padding-top: 104px; }
+.hm-head { margin-bottom: 40px; }
+@media (max-width: 900px) { .hm-section { padding-top: 72px; } }
+@media (max-width: 640px) { .hm-section { padding-top: 56px; } }
+
+/* Amber marks the first step and the strongest figure only. */
+.hm-step:first-child .hm-step__num {
+  background: #FBEBD0;
+  color: var(--hm-amber);
+}

@@ -1,0 +1,123 @@
+/* Website header on MUI AppBar (Material 3 top app bar). Prefix: nv- */
+
+.nv-bar {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 2rem) !important;
+  gap: 1rem;
+}
+
+.nv-menu {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 0.25rem;
+}
+
+/* Nav items: text buttons whose selected state is a bottom underline (M3 tab indicator) */
+.nv-tab.MuiButton-root {
+  position: relative;
+  align-self: stretch;
+  border-radius: 0;
+  min-height: 64px;
+  padding-inline: 16px;
+  color: var(--aim-text-2);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.nv-tab.MuiButton-root:hover {
+  color: var(--aim-text);
+  background: rgba(29, 26, 36, 0.06);
+}
+
+.nv-tab::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--aim-blue);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.nv-tab.is-active,
+.nv-tab.is-active:hover {
+  color: var(--aim-blue);
+}
+
+.nv-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+/* the open dropdown trigger gets a lighter indicator */
+.nv-tab.is-open {
+  color: var(--aim-text);
+}
+
+.nv-tab.is-open::after {
+  transform: scaleX(1);
+  background: var(--aim-border);
+}
+
+.nv-caret {
+  transition: transform 0.2s ease;
+}
+
+.nv-tab.is-open .nv-caret {
+  transform: rotate(180deg);
+}
+
+.nv-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nv-burger {
+  display: none !important;
+}
+
+/* Desktop: logo left, links centred, actions right */
+@media (min-width: 961px) {
+  .nv-bar {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .nv-menu {
+    justify-self: center;
+  }
+
+  .nv-actions {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 960px) {
+  .nv-bar {
+    justify-content: space-between;
+  }
+
+  .nv-menu {
+    display: none;
+  }
+
+  .nv-burger {
+    display: inline-flex !important;
+  }
+
+  .nv-hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-tab::after {
+    transition: none;
+  }
+}

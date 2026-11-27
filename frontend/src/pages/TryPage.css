@@ -1,0 +1,187 @@
+/* Free trial page. Solid colours, 8-12px corners, no motion. Chat styles come from scoping/chat.css. */
+
+.try-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.try-head h1 {
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.try-head p {
+  margin-top: 6px;
+  max-width: 560px;
+  color: var(--aim-text-2);
+  font-size: 1.0625rem;
+}
+
+.try-meter {
+  display: grid;
+  gap: 8px;
+  min-width: 240px;
+}
+
+.try-meter strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.try-meter__bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: #E8E2D5;
+}
+
+.try-meter__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #17356B;
+}
+
+.try-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #17356B;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.try-link:focus-visible {
+  outline: 3px solid #17356B;
+  outline-offset: 2px;
+}
+
+/* ---------- side cards ---------- */
+.try-side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.try-card {
+  padding: 20px;
+  border: 1px solid #E2DCCD;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #131A2B;
+}
+
+.try-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.try-card h2 svg {
+  color: #17356B;
+}
+
+.try-price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.try-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 12px 0;
+  border-block: 1px solid #E2DCCD;
+}
+
+.try-facts dt {
+  color: #4F586B;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.try-facts dd {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.try-note,
+.try-empty,
+.try-privacy {
+  color: #4F586B;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.try-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.8125rem;
+}
+
+.try-privacy svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.try-save > p:first-of-type {
+  color: #4F586B;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.try-save.is-ready {
+  border-color: #17356B;
+  border-top-width: 3px;
+}
+
+.try-save.is-ready h2 svg {
+  color: #15803D;
+}
+
+.try-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .try-side {
+    position: static;
+    max-height: none;
+  }
+
+  .try-meter {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .try-actions .MuiButton-root {
+    width: 100%;
+  }
+}
