@@ -1,0 +1,419 @@
+﻿/* ==========================================================================
+   AiM design layer. Imported after index.css; applies across the whole app.
+
+   White base, near-black ink, one gradient (purple #3B82F6 -> cyan #3B82F6)
+   used only where it matters: logo, hero headline, progress, avatars.
+
+   Principles borrowed and adapted:
+   - Motion (Apple): content eases up as it scrolls into view, one ease-out curve.
+   - Interface (Linear): 1px hairline borders, small radii, soft neutral shadows.
+   - Restraint (Muji): no decorative blobs, dots or glows; whitespace does the work.
+   - Micro-interactions (Framer): arrows nudge, buttons press, cards lift 2px.
+   ========================================================================== */
+
+:root {
+  --ring: 0 0 0 3px rgba(23, 53, 107, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: var(--aim-navy);
+  color: var(--aim-text);
+}
+
+::selection {
+  background: rgba(23, 53, 107, 0.16);
+  color: var(--aim-text);
+}
+
+/* Focus ring (keyboard only) */
+a:focus-visible,
+button:focus-visible,
+input:not(.MuiInputBase-input):focus-visible,
+textarea:not(.MuiInputBase-input):focus-visible,
+select:not(.MuiInputBase-input):focus-visible,
+[tabindex]:focus-visible,
+[role='button']:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: 8px;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #D4D4D4 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #D4D4D4;
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+.au-spin {
+  animation: au-spin 1s linear infinite;
+}
+
+@keyframes au-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Highlighted words: plain solid colour
+   -------------------------------------------------------------------------- */
+.aim-gradient-text,
+.lp-hl {
+  color: var(--aim-blue);
+}
+
+/* ==========================================================================
+   Typography (Pentagram-style: large, tight, confident)
+   -------------------------------------------------------------------------- */
+.lp h1, .lp h2, .lp h3,
+.sc-page h1, .sc-page h2, .sc-page h3,
+.db-page h1, .db-page h2, .au-page h1, .es-page h1, .es-page h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--aim-text);
+}
+
+.lp h1 {
+  letter-spacing: -0.045em;
+}
+
+/* Money, IDs and skill tags read as data */
+.mono,
+.es-figure strong,
+.es-lines td:not(:first-child),
+.lp-example__estimate td:not(:first-child),
+.lp-preview__estimate strong,
+.sc-chips span,
+.db-chips span,
+.au-tag,
+.lp-example__tech span,
+.sc-hash {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Restraint: decorative shapes and glows are switched off app-wide
+   -------------------------------------------------------------------------- */
+.lp-path__shape,
+.lp-why__shape,
+.lp-cta__shape,
+.ft__glow,
+.db-hero__blob,
+.db-hero__dots,
+.sc-hero__blob,
+.sc-hero__dots,
+.au-blob,
+.au-dots {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Micro-interactions (Framer-style)
+   -------------------------------------------------------------------------- */
+button,
+.btn,
+.lp-action,
+.lp-cta-btn,
+.sc-cta,
+.db-cta,
+.nv-btn,
+.sc-lock-btn {
+  transition: transform 0.18s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+button:active:not(:disabled),
+.btn:active,
+.lp-action:active,
+.lp-cta-btn:active,
+.sc-cta:active,
+.db-cta:active,
+.nv-btn:active,
+.sc-lock-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 0.08s;
+}
+
+/* Trailing arrows nudge forward on hover */
+a svg.ms-arrow_forward,
+button svg.ms-arrow_forward,
+.lp-action__arrow {
+  transition: transform 0.25s var(--ease-spring);
+}
+
+a:hover > svg.ms-arrow_forward,
+button:hover > svg.ms-arrow_forward,
+.lp-action:hover .lp-action__arrow {
+  transform: translateX(3px);
+}
+
+/* Cards lift 2px with a soft neutral shadow */
+.sc-card, .db-tile, .db-item, .lp-fact, .lp-catitem, .lp-step, .lp-path,
+.es-lines, .lp-example__brief, .lp-example__estimate {
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.2s ease;
+}
+
+.sc-card:hover, .db-tile:hover, .lp-fact:hover, .lp-catitem:hover, .lp-step:hover {
+  transform: none;
+  border-color: var(--aim-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.sc-chips span, .db-chips span, .au-tag, .lp-example__tech span {
+  transition: transform 0.2s var(--ease-spring), border-color 0.15s ease;
+}
+
+.sc-chips span:hover, .db-chips span:hover, .au-tag:hover, .lp-example__tech span:hover {
+  transform: none;
+}
+
+/* ==========================================================================
+   Motion: a short fade between routes only. No scroll reveals.
+   -------------------------------------------------------------------------- */
+.page-enter {
+  animation: aim-page-in 0.15s ease-out both;
+}
+
+@keyframes aim-page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Skeleton loaders
+   -------------------------------------------------------------------------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #F2F2F2;
+  border-radius: 6px;
+}
+
+
+.skeleton-line { height: 12px; margin-bottom: 10px; }
+.skeleton-title { height: 22px; width: 55%; margin-bottom: 14px; }
+.skeleton-card {
+  background: var(--aim-surface);
+  border: 1px solid var(--aim-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+/* Visually hidden, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-enter {
+    animation: none;
+  }
+
+  .sc-card:hover, .db-tile:hover, .lp-fact:hover, .lp-catitem:hover, .lp-step:hover,
+  button:active:not(:disabled), .btn:active, .lp-cta-btn:active {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Material 3 (2026) layer for hand-built components. MUI components get the
+   same treatment from src/theme/m3.ts; this keeps plain-CSS pages in step.
+   - Type: Newsreader headings (600) over Public Sans body.
+   - Buttons: filled, outlined and tonal; 8px corners, 40px high.
+   - State layers: 8% hover, 10% pressed, no scale tricks.
+   ========================================================================== */
+
+h1, h2, h3, h4,
+.lp h1, .lp h2, .lp h3,
+.sc-page h1, .sc-page h2, .sc-page h3,
+.db-page h1, .db-page h2, .au-page h1, .es-page h1, .es-page h2,
+.ob-screen h1, .au-panel h1 {
+  font-family: var(--font-display);
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.lp-hero__title,
+.lp h1 {
+  letter-spacing: -0.025em !important;
+}
+
+/* ---------- filled buttons (M3 filled: primary, full pill) ---------- */
+.btn-primary,
+.sc-lock-btn,
+.sc-cta,
+.db-cta--gold,
+.ob-btn,
+.lp-pill--dark,
+.nv-btn--gold,
+.lp-action--gold,
+.lp-action--solid {
+  background: var(--aim-btn-gradient) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.007em;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.btn-primary:hover:not(:disabled),
+.sc-lock-btn:hover:not(:disabled),
+.sc-cta:hover:not(:disabled),
+.db-cta--gold:hover,
+.ob-btn:hover:not(:disabled),
+.lp-pill--dark:hover,
+.nv-btn--gold:hover,
+.lp-action--gold:hover,
+.lp-action--solid:hover {
+  background: var(--aim-btn-gradient-hover) !important;
+  box-shadow: 0 4px 14px rgba(23, 53, 107, 0.35) !important;
+}
+
+/* The chunky "ledge" onboarding button becomes a large M3 filled button. */
+.ob-btn {
+  height: 56px;
+  font-size: 1rem;
+}
+
+/* ---------- outlined buttons ---------- */
+.btn-outline,
+.lp-pill--outline,
+.nv-btn--ghost,
+.db-cta--ghost,
+.lp-action--ghost,
+.au-social__btn {
+  background: transparent !important;
+  color: var(--aim-blue) !important;
+  border: 2px solid var(--aim-blue) !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+
+.btn-outline:hover,
+.lp-pill--outline:hover,
+.nv-btn--ghost:hover,
+.db-cta--ghost:hover,
+.lp-action--ghost:hover,
+.au-social__btn:hover:not(:disabled) {
+  background: rgba(23, 53, 107, 0.08) !important;
+}
+
+/* Google / GitHub buttons keep neutral text, as the providers ask */
+.au-social__btn {
+  color: var(--aim-text) !important;
+  height: 48px;
+}
+
+/* ---------- chips and tags: M3 assist/filter chips (8px corners) ---------- */
+.sc-chips span,
+.db-chips span,
+.es-chip,
+.au-tag,
+.lp-example__tech span,
+.sc-status,
+.as-role,
+.nv-role {
+  border-radius: 8px !important;
+  font-family: var(--font-family) !important;
+  font-weight: 500;
+}
+
+/* ---------- cards: M3 corner 12, quieter hover (state layer, no lift) ---------- */
+.sc-card:hover, .db-tile:hover, .lp-fact:hover, .lp-step:hover {
+  transform: none !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ---------- text fields: M3 outlined (4px corner, 56px) ---------- */
+.au-field input,
+.au-field textarea,
+.au-field select,
+.sc-field input,
+.sc-field textarea {
+  border-radius: 4px !important;
+  border-color: var(--aim-border-hover) !important;
+  min-height: 56px;
+}
+
+.au-field input:focus,
+.au-field textarea:focus,
+.sc-field input:focus,
+.sc-field textarea:focus {
+  border-color: var(--aim-blue) !important;
+  box-shadow: inset 0 0 0 1px var(--aim-blue) !important;
+}
+
+/* ---------- alerts: M3 containers ---------- */
+.sc-alert, .au-alert {
+  border-radius: 12px !important;
+}
+
+/* ---------- focus ring in primary ---------- */
+:root {
+  --ring: 0 0 0 3px rgba(23, 53, 107, 0.3);
+}
+
+/* Provider sign-in buttons stay neutral (Google / GitHub brand guidance) */
+.au-social__btn.MuiButton-root {
+  border: 1px solid var(--aim-border-hover) !important;
+  color: var(--aim-text) !important;
+}
+
+/* ---------- logo-spectrum accents ---------- */
+.nv-tab::after {
+  background: var(--aim-gradient) !important;
+}
+
+.nv-tab.is-active,
+.nv-tab.is-active:hover {
+  color: #17356B !important;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.2);
+}

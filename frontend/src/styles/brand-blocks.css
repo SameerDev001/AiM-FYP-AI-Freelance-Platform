@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Dashboard heroes: a flat navy panel (the logo's navy), white text, solid
+   colours only. Page stylesheets load after this file, so selectors are
+   doubled to win.
+   ========================================================================== */
+
+.sc-hero.sc-hero,
+.db-hero.db-hero {
+  margin-bottom: 24px;
+  padding: clamp(24px, 4vw, 36px);
+  border: 0;
+  border-radius: 12px;
+  background: #131A2B;
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+.sc-hero.sc-hero h1,
+.db-hero.db-hero h1 {
+  color: #FFFFFF;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.375rem);
+  line-height: 1.15;
+}
+
+/* Emphasised words stay plain white text. */
+.sc-hero.sc-hero h1 em,
+.db-hero.db-hero h1 em {
+  font-style: normal;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #FFFFFF;
+}
+
+.sc-hero.sc-hero p,
+.db-hero.db-hero p {
+  color: #D5DBEE;
+}
+
+.sc-hero.sc-hero .sc-fab__note {
+  color: #C3CBE4;
+}
+
+/* Filled actions on navy: white with a navy label */
+.sc-hero.sc-hero .sc-fab.MuiFab-root,
+.db-hero.db-hero .MuiButton-contained {
+  background: #FFFFFF;
+  color: #131A2B;
+  box-shadow: none;
+}
+
+.sc-hero.sc-hero .sc-fab.MuiFab-root:hover,
+.db-hero.db-hero .MuiButton-contained:hover {
+  background: #E8E2D5;
+}
+
+.sc-hero.sc-hero a:focus-visible,
+.sc-hero.sc-hero button:focus-visible,
+.db-hero.db-hero a:focus-visible,
+.db-hero.db-hero button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* Stat tiles: a slightly lighter navy */
+.sc-hero.sc-hero .sc-stats > div,
+.db-hero.db-hero .db-stat {
+  border: 1px solid #2A3866;
+  border-radius: 8px;
+  background: #18264F;
+  box-shadow: none;
+}
+
+.sc-hero.sc-hero .sc-stats dt,
+.db-hero.db-hero .db-stat__label {
+  color: #C3CBE4;
+}
+
+.sc-hero.sc-hero .sc-stats dd,
+.db-hero.db-hero .db-stat__num {
+  color: #FFFFFF;
+  font-family: var(--font-display);
+}
+
+.db-hero.db-hero .db-stat__icon {
+  border-radius: 8px;
+  background: #2A3866;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Welcome cards (developer and client dashboards): who you are, your status
+   or next step, two actions, then three real stats in a row. Solid colours,
+   no motion.
+   ========================================================================== */
+.hero-welcome.hero-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 28px;
+  text-align: left;
+}
+
+.dw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.dw-who {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.dw-avatar.MuiAvatar-root {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #2A3866;
+  background: #DCE3F2;
+  color: #0B1D40;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.hero-welcome.hero-welcome h1 {
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.125rem);
+}
+
+.hero-welcome.hero-welcome .dw-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.hero-welcome.hero-welcome .dw-status svg {
+  flex: none;
+}
+
+.hero-welcome.hero-welcome .dw-status.is-ok {
+  color: #86EFAC;
+}
+
+.hero-welcome.hero-welcome .dw-status.is-warn {
+  color: #FCD34D;
+}
+
+.dw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-welcome.hero-welcome .dw-ghost.MuiButton-outlined {
+  border: 1px solid #5A6A99;
+  color: #FFFFFF;
+  background: transparent;
+}
+
+.hero-welcome.hero-welcome .dw-ghost.MuiButton-outlined:hover {
+  border-color: #FFFFFF;
+  background: #18264F;
+}
+
+/* Stats row */
+.dw-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.dw-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid #2A3866;
+  border-radius: 8px;
+  background: #18264F;
+}
+
+.dw-stat__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #C3CBE4;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.dw-stat__label svg {
+  color: #A9BCE6;
+}
+
+.dw-stat__num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.dw-stat__note {
+  color: #C3CBE4;
+  font-size: 0.8125rem;
+}
+
+.dw-meter {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: #2A3866;
+  overflow: hidden;
+}
+
+.dw-meter span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #60A5FA;
+}
+
+.dw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dw-tags span {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 2px 8px;
+  border: 1px solid #3A4A7A;
+  border-radius: 4px;
+  color: #E8E2D5;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .dw-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-actions,
+  .dw-actions .MuiButton-root {
+    width: 100%;
+  }
+}
+
+/* Filled action on the welcome card: white with a navy label (both dashboards). */
+.hero-welcome.hero-welcome .MuiButton-contained {
+  background: #FFFFFF;
+  color: #131A2B;
+  box-shadow: none;
+}
+
+.hero-welcome.hero-welcome .MuiButton-contained:hover {
+  background: #E8E2D5;
+}
+
+.hero-welcome.hero-welcome .MuiButton-contained.Mui-disabled {
+  background: #C3CBE4;
+  color: #4F586B;
+}
