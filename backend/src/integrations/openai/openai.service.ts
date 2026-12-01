@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import OpenAI from 'openai';
+// Named import: the default import breaks when a build tool (Vercel's included)
+// resolves openai's CommonJS type files.
+import { OpenAI } from 'openai';
 import {
   AiUnavailableError,
   type AiProvider,
