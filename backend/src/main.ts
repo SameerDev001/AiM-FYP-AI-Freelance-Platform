@@ -1,13 +1,20 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const configService = app.get(ConfigService);
+
+  // On Vercel every request arrives through Vercel's proxy, which sets x-forwarded-for
+  // to the real client IP. Trust it there so per-IP rate limits apply per visitor.
+  if (process.env['VERCEL']) {
+    app.set('trust proxy', true);
+  }
 
   const apiPrefix: string = configService.get<string>('apiPrefix') ?? 'api';
   const frontendUrl: string = configService.get<string>('frontendUrl') ?? 'http://localhost:5173';
