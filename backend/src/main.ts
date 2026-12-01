@@ -3,8 +3,20 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import helmet from 'helmet';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import helmetImport, { type HelmetOptions } from 'helmet';
 import { AppModule } from './app.module.js';
+
+// helmet ships separate ESM and CommonJS type files. Some build tools (Vercel's included)
+// resolve the CommonJS one, where the default import is typed as the module object rather
+// than the function. Unwrap it so the call works under every module resolution mode.
+type HelmetMiddleware = (
+  options?: Readonly<HelmetOptions>,
+) => (req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) => void;
+const helmetExport: unknown = helmetImport;
+const helmet = (
+  typeof helmetExport === 'function' ? helmetExport : (helmetExport as { default: unknown }).default
+) as HelmetMiddleware;
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
